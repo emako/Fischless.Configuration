@@ -3,7 +3,12 @@ using System.Diagnostics;
 using System.IO;
 using YamlDotNet.Serialization;
 
+#pragma warning disable IDE0130 // Namespace does not match folder structure
+
+// The `Fischless.Configuration` extension library keep consistent namespace
 namespace Fischless.Configuration;
+
+#pragma warning restore IDE0130 // Namespace does not match folder structure
 
 /// <summary>
 /// YAML serializer implementation using YamlDotNet.
