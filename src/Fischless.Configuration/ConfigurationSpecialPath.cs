@@ -21,6 +21,7 @@ public static class ConfigurationSpecialPath
     /// <returns>The combined folder path.</returns>
     public static string GetFolder(string? optionFolder = null)
     {
+        if (optionFolder is null) return _localApplicationData;
         return Path.Combine(_localApplicationData, optionFolder);
     }
 
