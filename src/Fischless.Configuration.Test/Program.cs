@@ -1,5 +1,10 @@
 ﻿namespace Fischless.Configuration.Test;
 
+/// <summary>
+/// Small test program that demonstrates configuring the serializer,
+/// reading and writing a sample configuration value and saving the
+/// configuration file to disk.
+/// </summary>
 internal class Program
 {
     public static void Main(string[] args)

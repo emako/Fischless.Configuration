@@ -5,21 +5,34 @@ using YamlDotNet.Serialization;
 
 namespace Fischless.Configuration;
 
+/// <summary>
+/// YAML serializer implementation using YamlDotNet.
+/// </summary>
 public class YamlConfigurationSerializer : IConfigurationSerializer
 {
+    /// <summary>
+    /// Lazy-initialized YAML serializer instance.
+    /// </summary>
     public Lazy<Serializer> Serializer { get; protected private set; } = new(() => new());
+
+    /// <summary>
+    /// Lazy-initialized YAML deserializer instance.
+    /// </summary>
     public Lazy<Deserializer> Deserializer { get; protected private set; } = new(() => new());
 
+    /// <inheritdoc />
     public string SerializeObject<T>(T? obj)
     {
         return Serializer.Value.Serialize(obj);
     }
 
+    /// <inheritdoc />
     public T? DeserializeObject<T>(string input)
     {
         return Deserializer.Value.Deserialize<T>(input);
     }
 
+    /// <inheritdoc />
     public bool SerializeFile<T>(string fileName, T? obj)
     {
         bool ret = false;
@@ -40,6 +53,7 @@ public class YamlConfigurationSerializer : IConfigurationSerializer
         return ret;
     }
 
+    /// <inheritdoc />
     public T? DeserializeFile<T>(string fileName)
     {
         T? info = default;

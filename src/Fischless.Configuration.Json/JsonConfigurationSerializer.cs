@@ -5,20 +5,29 @@ using System.IO;
 
 namespace Fischless.Configuration;
 
+/// <summary>
+/// JSON serializer implementation using Newtonsoft.Json.
+/// </summary>
 public class JsonConfigurationSerializer : IConfigurationSerializer
 {
+    /// <summary>
+    /// Formatting to use when serializing JSON. Defaults to <see cref="Formatting.Indented"/>.
+    /// </summary>
     public Formatting Formatting { get; set; } = Formatting.Indented;
 
+    /// <inheritdoc />
     public string SerializeObject<T>(T? obj)
     {
         return JsonConvert.SerializeObject(obj, Formatting);
     }
 
+    /// <inheritdoc />
     public T? DeserializeObject<T>(string input)
     {
         return JsonConvert.DeserializeObject<T>(input);
     }
 
+    /// <inheritdoc />
     public bool SerializeFile<T>(string fileName, T? obj)
     {
         bool ret = false;
@@ -36,6 +45,7 @@ public class JsonConfigurationSerializer : IConfigurationSerializer
         return ret;
     }
 
+    /// <inheritdoc />
     public T? DeserializeFile<T>(string fileName)
     {
         T? info = default;
