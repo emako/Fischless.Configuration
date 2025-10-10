@@ -18,12 +18,14 @@ public class YamlConfigurationSerializer : IConfigurationSerializer
     /// <summary>
     /// Lazy-initialized YAML serializer instance.
     /// </summary>
-    public Lazy<Serializer> Serializer { get; protected private set; } = new(() => new());
+    public Lazy<ISerializer> Serializer { get; protected private set; }
+        = new(() => new Serializer());
 
     /// <summary>
     /// Lazy-initialized YAML deserializer instance.
     /// </summary>
-    public Lazy<Deserializer> Deserializer { get; protected private set; } = new(() => new());
+    public Lazy<IDeserializer> Deserializer { get; protected private set; }
+        = new(() => new DeserializerBuilder().IgnoreUnmatchedProperties().Build());
 
     /// <inheritdoc />
     public string SerializeObject<T>(T? obj)
