@@ -32,7 +32,7 @@ public static class Configurations
 ```c#
 // Configurations setup of ConfigurationSerializer and FileName.
 ConfigurationManager.ConfigurationSerializer = new JsonConfigurationSerializer(); // YamlConfigurationSerializer
-ConfigurationManager.Setup(ConfigurationSpecialPath.GetPath($"config.yaml", "yourAppName"));
+ConfigurationManager.Setup(ConfigurationSpecialPath.GetPath($"config.yaml", "yourAppName", Environment.SpecialFolder.MyDocuments));
 
 // Configurations Getter and Setter
 string lang1 = Configurations.Language.Get();

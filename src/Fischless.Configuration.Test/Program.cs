@@ -21,7 +21,7 @@ internal class Program
         ConfigurationManager.ConfigurationSerializer = new IniConfigurationSerializer();
         configExt = ".ini";
 #endif
-        ConfigurationManager.Setup(ConfigurationSpecialPath.GetPath($"config{configExt}", "Fischless.Configuration.Test"));
+        ConfigurationManager.Setup(ConfigurationSpecialPath.GetPath($"config{configExt}", "Fischless.Configuration.Test", Environment.SpecialFolder.MyDocuments));
 
         string lang1 = Configurations.Language.Get();
         Configurations.Language.Set("en");
