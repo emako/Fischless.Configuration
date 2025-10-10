@@ -4,15 +4,30 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using System.Text;
 
 namespace Fischless.Configuration;
 
 [Obsolete(nameof(NotImplementedException))]
+/// <summary>
+/// Basic INI serializer using the IniParser library. The implementation
+/// serializes public properties of the provided type into a single section
+/// (configurable via <see cref="SectionName"/>). Note: this serializer is
+/// simplistic and intended for small POCO configuration objects.
+/// </summary>
 public class IniConfigurationSerializer : IConfigurationSerializer
 {
+    /// <summary>
+    /// Lazy-initialized parser/writer from the IniParser package.
+    /// </summary>
     public Lazy<FileIniDataParser> IniParser { get; protected private set; } = new(() => new());
+
+    /// <summary>
+    /// Section name used when writing and reading INI keys.
+    /// </summary>
     public string SectionName { get; set; } = "Settings";
 
+    /// <inheritdoc />
     public string SerializeObject<T>(T? obj)
     {
         IniData iniData = new();
@@ -27,13 +42,20 @@ public class IniConfigurationSerializer : IConfigurationSerializer
             }
         }
 
-        string iniString = string.Empty;
-        using StreamWriter stringWriter = new(iniString);
-        IniParser.Value.WriteData(stringWriter, iniData);
+        // IniParser expects a StreamWriter; write to a MemoryStream and return the UTF-8 text.
+        using var ms = new MemoryStream();
+        using (var streamWriter = new StreamWriter(ms, Encoding.UTF8, 1024, leaveOpen: true))
+        {
+            IniParser.Value.WriteData(streamWriter, iniData);
+            streamWriter.Flush();
+        }
 
-        return stringWriter.ToString();
+        ms.Position = 0;
+        using var reader = new StreamReader(ms, Encoding.UTF8);
+        return reader.ReadToEnd();
     }
 
+    /// <inheritdoc />
     public T? DeserializeObject<T>(string input)
     {
         IniData iniData = IniParser.Value.Parser.Parse(input);
@@ -51,6 +73,7 @@ public class IniConfigurationSerializer : IConfigurationSerializer
         return obj;
     }
 
+    /// <inheritdoc />
     public bool SerializeFile<T>(string fileName, T? obj)
     {
         bool ret = false;
@@ -68,6 +91,7 @@ public class IniConfigurationSerializer : IConfigurationSerializer
         return ret;
     }
 
+    /// <inheritdoc />
     public T? DeserializeFile<T>(string fileName)
     {
         T? info = default;
