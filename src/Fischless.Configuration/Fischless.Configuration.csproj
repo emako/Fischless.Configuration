@@ -11,9 +11,9 @@
 		<EnableWindowsTargeting>true</EnableWindowsTargeting>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
-		<AssemblyVersion>1.2.0.0</AssemblyVersion>
-		<FileVersion>1.2.0.0</FileVersion>
-		<Version>$(VersionPrefix)1.2.0</Version>
+		<AssemblyVersion>2.0.0.0</AssemblyVersion>
+		<FileVersion>2.0.0.0</FileVersion>
+		<Version>$(VersionPrefix)2.0.0</Version>
 		<Authors>ema</Authors>
 		<Company>ema</Company>
 		<Description>A simple configuration library.</Description>
