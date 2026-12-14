@@ -9,6 +9,12 @@ internal class Program
 {
     public static void Main(string[] args)
     {
+        if (args is ["--self-test"])
+        {
+            Environment.ExitCode = PersistenceTests.Run();
+            return;
+        }
+
         string configExt = null!;
 
 #if YAML || true

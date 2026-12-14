@@ -8,7 +8,25 @@ on:
       - master
 
 jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Self-test
+        run: dotnet run --project src/Fischless.Configuration.Test -c Release -- --self-test
+
   build:
+    needs: test
     runs-on: windows-latest
 
     steps:

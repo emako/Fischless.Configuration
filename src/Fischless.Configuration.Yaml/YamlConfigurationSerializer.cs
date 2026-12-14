@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Diagnostics;
-using System.IO;
 using YamlDotNet.Serialization;
 
 #pragma warning disable IDE0130 // Namespace does not match folder structure
@@ -42,22 +41,15 @@ public class YamlConfigurationSerializer : IConfigurationSerializer
     /// <inheritdoc />
     public bool SerializeFile<T>(string fileName, T? obj)
     {
-        bool ret = false;
-
         try
         {
-            string str = Serializer.Value.Serialize(obj);
-            using StreamWriter streamWriter = File.CreateText(fileName);
-
-            streamWriter.Write(str);
-            streamWriter.Flush();
-            ret = true;
+            return ConfigurationFileIO.WriteAllTextAtomic(fileName, SerializeObject(obj));
         }
         catch (Exception e)
         {
             Debug.WriteLine($"[Fischless.Configuration] SerializeFile failed, detail: {e}.");
+            return false;
         }
-        return ret;
     }
 
     /// <inheritdoc />
@@ -67,8 +59,8 @@ public class YamlConfigurationSerializer : IConfigurationSerializer
 
         try
         {
-            using StreamReader reader = new(fileName);
-            info = Deserializer.Value.Deserialize<T>(reader);
+            string text = ConfigurationFileIO.ReadAllText(fileName);
+            info = DeserializeObject<T>(text);
         }
         catch (Exception e)
         {

@@ -81,19 +81,15 @@ public class IniConfigurationSerializer : IConfigurationSerializer
     /// <inheritdoc />
     public bool SerializeFile<T>(string fileName, T? obj)
     {
-        bool ret = false;
-
         try
         {
-            string iniString = SerializeObject(obj);
-            File.WriteAllText(fileName, iniString);
-            ret = true;
+            return ConfigurationFileIO.WriteAllTextAtomic(fileName, SerializeObject(obj));
         }
         catch (Exception e)
         {
             Debug.WriteLine($"[Fischless.Configuration] SerializeFile failed, detail: {e}.");
+            return false;
         }
-        return ret;
     }
 
     /// <inheritdoc />
@@ -103,7 +99,7 @@ public class IniConfigurationSerializer : IConfigurationSerializer
 
         try
         {
-            var iniString = File.ReadAllText(fileName);
+            string iniString = ConfigurationFileIO.ReadAllText(fileName);
             info = DeserializeObject<T>(iniString);
         }
         catch (Exception e)

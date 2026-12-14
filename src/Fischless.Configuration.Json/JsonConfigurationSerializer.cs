@@ -1,7 +1,6 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Diagnostics;
-using System.IO;
 
 #pragma warning disable IDE0130 // Namespace does not match folder structure
 
@@ -35,19 +34,15 @@ public class JsonConfigurationSerializer : IConfigurationSerializer
     /// <inheritdoc />
     public bool SerializeFile<T>(string fileName, T? obj)
     {
-        bool ret = false;
-
         try
         {
-            string jsonString = SerializeObject(obj);
-            File.WriteAllText(fileName, jsonString);
-            ret = true;
+            return ConfigurationFileIO.WriteAllTextAtomic(fileName, SerializeObject(obj));
         }
         catch (Exception e)
         {
             Debug.WriteLine($"[Fischless.Configuration] SerializeFile failed, detail: {e}.");
+            return false;
         }
-        return ret;
     }
 
     /// <inheritdoc />
@@ -57,7 +52,7 @@ public class JsonConfigurationSerializer : IConfigurationSerializer
 
         try
         {
-            string jsonString = File.ReadAllText(fileName);
+            string jsonString = ConfigurationFileIO.ReadAllText(fileName);
             info = DeserializeObject<T>(jsonString);
         }
         catch (Exception e)

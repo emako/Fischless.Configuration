@@ -31,4 +31,8 @@
 		<None Include="..\..\images\logo.png" Pack="true" PackagePath="" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="Fischless.Configuration.Test" />
+	</ItemGroup>
+
 </Project>
