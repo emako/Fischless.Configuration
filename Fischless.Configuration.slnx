@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/Fischless.Configuration.Ini/Fischless.Configuration.Ini.csproj" />
+  <Project Path="src/Fischless.Configuration.Json/Fischless.Configuration.Json.csproj" />
+  <Project Path="src/Fischless.Configuration.Test/Fischless.Configuration.Test.csproj" />
+  <Project Path="src/Fischless.Configuration.Yaml/Fischless.Configuration.Yaml.csproj" />
+  <Project Path="src/Fischless.Configuration/Fischless.Configuration.csproj" />
+</Solution>
